@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0c0f12;
+  --panel: #14191f;
+  --fog: #9aa7b5;
+  --paper: #e7edf2;
+  --signal: #d6ff4b;
+  --signal-deep: #a8d12a;
+  --line: rgba(231, 237, 242, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, -3%, 0) scale(1.06);
+  }
+}
+
+@keyframes pulseLine {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-rise {
+  animation: rise 0.85s ease forwards;
+}
+
+.animate-drift {
+  animation: drift 28s ease-in-out infinite alternate;
+}
+
+.animate-pulse-line {
+  animation: pulseLine 3.6s ease-in-out infinite;
+}
